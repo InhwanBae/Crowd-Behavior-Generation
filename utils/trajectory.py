@@ -265,11 +265,11 @@ def make_neighbor_dict(traj, hist, nth, num_threshold, range_threshold):
         dict: Keys are meta_id of traj, values are lists of meta_id of neighboring agents.
     """
     
-    # Group by meta_id, and extract the first frame from each group
+    # Group by meta_id, and extract the nth frame from each group
     traj_frame = traj.groupby('meta_id').nth(nth).reset_index().drop(columns=['scene', 'agent_type'])
-    hist_frame = hist.groupby('meta_id').first().reset_index().drop(columns=['scene', 'agent_type'])
+    hist_frame = hist.groupby('meta_id').nth(nth).reset_index().drop(columns=['scene', 'agent_type'])
 
-    # Get the neighbor meta_id group of traj_frame if it shares the same start frame with hist_frame.
+    # Get the neighbor meta_id group of traj_frame if it shares the same nth frame with hist_frame.
     group = pd.merge(traj_frame, hist_frame, how='left', on='frame', suffixes=('_traj', '_hist'))
     group = group[group['agent_id_traj'] != group['agent_id_hist']]
 
